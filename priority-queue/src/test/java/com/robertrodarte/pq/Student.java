@@ -41,11 +41,8 @@ class StudentTest {
         Student s3 = new Student("24680", "s3", "s3@test", 4.0, 20);
 
         // Formula = (GPA/MAX_GPA) * 0.3 + (UNITS/MAX_UNITS) * 0.7
-        // (0.7 * 10) + (0.3 * 3.0) = 7 + 0.9
         assertEquals(0.2716666667, s1.computePriority(), 1E-9);
-        // (0.7 * 15) + (0.3 * 3.5) = 10.5 + 1.05
         assertEquals(0.3325, s2.computePriority(), 1E-9);
-        // (0.7 * 20) + (0.3 * 4.0) = 1.2 + 14
         assertEquals(0.3933333333, s3.computePriority(), 1E-9);
 
         // Validate s3 > s2
