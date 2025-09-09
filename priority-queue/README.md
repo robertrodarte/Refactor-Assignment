@@ -9,8 +9,13 @@
 
 ### OOP Principles
 
-All analysis and design was done prior to implementation. I have left
-analysis and design unchanged to reflect my decision-making before vs after.
+I utilize encapsulation to create my Student and Queue objects which allows me to hide fields and expose specific
+methods. I also utilize abstraction with a Queue API implementing methods like add, removeHighest, view... etc. I began
+the design of the application with OOP Analysis and OOP Design to establish a structured approach to implement the
+Priority Queue. This made it easy to visualize the abstraction, like the Queue API, and understand how different
+components would work together. It also helped visualize what attributes needed to be private or public. Using an
+initial layout of the OOP Analysis and Design process, I was able to refine it as I built the application. Below is the
+final OOP Analysis and Design process, showing the structure of my Priority Queue.
 
 #### OOP Analysis
 
@@ -23,10 +28,11 @@ analysis and design unchanged to reflect my decision-making before vs after.
     1. Student
         1. Defined as a record since class is immutable.
         2. Attributes: RED ID, Name, Email, GPA, Units Taken, Priority
-        3. Methods: get_priority()
+        3. Methods: computePriority()
     2. Queue
         1. Attributes: List of Students
-        2. Methods: add(), remove(), view(), get_highest()
+        2. Methods: add(), removeHighest(), view(), getTopPriority(), parent(), leftChild(), rightChild(), siftUp(),
+           siftDown(), swap(), isHigher()
 
 #### OOP Design
 
@@ -42,23 +48,30 @@ analysis and design unchanged to reflect my decision-making before vs after.
 - gpa: double
 - unitsTaken: int
 -----------------------
-+ getPriority()
++ computePriority()
 
 -----------------------
         Queue
 ----------------------- 
-- items: list(Student)
+- heap: ArrayList<Student>
 -----------------------
+- parent()
+- leftChild()
+- rightChild()
+- isHigher()
+- swap()
+- siftUp()
+- siftDown()
 + add()
-+ remove()
-+ getHighest()
++ removeHighest()
++ getTopPriority()
 + view()
 ```
 
 1. Interaction Diagram
     - User can call add() to add Student objects to queue
-    - User can call getHighest() which returns the highest priority student
-    - User can call remove() and remove the highest priority student
+    - User can call getTopPriority() which returns the highest priority student
+    - User can call removeHighest() and remove the highest priority student
     - User can call view() to see the queue in priority order
 2. Implementation Considerations
 
@@ -113,6 +126,10 @@ units (0-150) would overwhelm GPA (0-4.0) so that 70/30% would not actually refl
 those weights. Normalizing GPA and units makes the weighing fair so that 70/30% is
 taken on the same scale for each (0-1).
 
+```
+Priority = ((GPA / MAX_GPA) * 0.3) + ((UNITS / MAX_UNITS) * 0.7)
+```
+
 ### Unit Tests
 
 I have unit testing for the following objects:
@@ -126,11 +143,5 @@ I have unit testing for the following objects:
 **StudentPriorityQueue**
 
 1. Validate that a new queue is empty.
-2. Validate add() and remove() functionality. (Note: Uses view() which validates view() functionality indirectly)
-3. Validate getHighestPriority() functionality.
-
-```
-Priority = ((GPA / MAX_GPA) * 0.3) + ((UNITS / MAX_UNITS) * 0.7)
-```
-
-
+2. Validate add() and removeHighest() functionality. (Note: Uses view() which validates view() functionality indirectly)
+3. Validate getTopPriority() functionality.
