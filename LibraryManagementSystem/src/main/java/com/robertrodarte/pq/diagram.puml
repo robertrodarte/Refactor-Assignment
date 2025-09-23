@@ -1,0 +1,82 @@
+@startuml
+package "records" {
+    record User {
+        +name : String
+        +email : String
+    }
+
+    record Book {
+        +id : int
+        +isbn : String
+        +title : String
+        +author : String
+    }
+
+    record BookCopy {
+        +id : int
+        +isbn : String
+        +holderEmail : String
+        +dueDate : LocalDate
+        +status: Status
+    }
+}
+
+enum Status {
+    AVAILABLE
+    CHECKED_OUT
+}
+
+class CsvBookRepository
+interface BookRepository {
+    addBook(book)
+    getBookByTitle(title) : Book
+    removeBook(book)
+    addCopy(copy)
+    removeCopy(copy)
+    getCopyByTitle(title) : BookCopy
+    getCopyById(copyId) : BookCopy
+    updateBookCopy(updatedCopy)
+    allocateBookId() : int
+    allocateCopyId() : int
+    getBookByIsbn(isbn) : Book
+    getCopiesByIsbn(isbn) : List<BookCopy>
+}
+
+class CsvUserRepository
+interface UserRepository {
+    addUser(user)
+    removeByEmail(email)
+    findByEmail(email) : User
+}
+
+class ReturnTransaction
+class BorrowTransaction
+interface Transaction {
+    +apply(service)
+}
+
+class LibraryService {
+    +registerUser(name, email) : User
+    +unregisterUser(email)
+    +registerBook(isbn, title, author) : Book
+    +unregisterBook(isbn)
+    +registerCopy(isbn) : BookCopy
+    +unregisterCopy(copyId)
+    +checkoutByTitle(title, userEmail) : BookCopy
+    +checkIn(copyId) : BookCopy
+    +process(transaction)
+    --
+    -users: UserRepository
+    -books: BookRepository
+}
+
+CsvUserRepository ..|> UserRepository
+CsvBookRepository ..|> BookRepository
+
+LibraryService --> UserRepository
+LibraryService --> BookRepository
+
+LibraryService ..> Transaction : uses
+BorrowTransaction ..|> Transaction
+ReturnTransaction ..|> Transaction
+@enduml
