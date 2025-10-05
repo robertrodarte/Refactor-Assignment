@@ -1,4 +1,4 @@
-package com.robertrodarte.pq;
+package com.robertrodarte.pq.classes;
 
 /**
  * Represents an SDSU student
@@ -13,11 +13,8 @@ public record Student(String redId, String name, String email, double gpa, int u
     // Constants
     private static final double MAX_GPA = 4.0;
     private static final double MIN_GPA = 0.0;
-    private static final double NORM_VAL = 1.0; // For priority normalization
     private static final int MAX_UNITS = 150; // For priority normalization
     private static final int MIN_UNITS = 0;
-    private static final double UNITS_FRACTION = 0.7;
-    private static final double GPA_FRACTION = 0.3;
 
     public Student {
         // Validate user passes information needed
@@ -40,19 +37,5 @@ public record Student(String redId, String name, String email, double gpa, int u
         if (unitsTaken < MIN_UNITS || unitsTaken > MAX_UNITS) {
             throw new IllegalArgumentException("Invalid units taken");
         }
-    }
-
-    /**
-     * Calculate the priority based off units taken and gpa
-     *
-     * @return Priority value between 0 and 1
-     */
-    public double computePriority() {
-        // Normalize values between 0 and 1
-        double unitScore = Math.min(NORM_VAL, (unitsTaken / (double) MAX_UNITS));
-        double gpaScore = Math.min(NORM_VAL, (gpa / MAX_GPA));
-
-        // Return priority value based off percentages
-        return (unitScore * UNITS_FRACTION) + (gpaScore * GPA_FRACTION);
     }
 }

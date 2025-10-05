@@ -1,5 +1,6 @@
 package com.robertrodarte.pq;
 
+import com.robertrodarte.pq.classes.Student;
 import org.junit.jupiter.api.Test;
 
 import static org.junit.jupiter.api.Assertions.*;
@@ -31,25 +32,5 @@ class StudentTest {
         assertThrows(IllegalArgumentException.class, () -> new Student("12345", "Test", "test@test", 3.5, -15));
         // Units over than 150
         assertThrows(IllegalArgumentException.class, () -> new Student("12345", "Test", "test@test", 3.5, 200));
-    }
-
-    @Test
-    void ValidatePriorityFormula() {
-        // Create student
-        Student s1 = new Student("12345", "s1", "s1@test", 3.0, 10);
-        Student s2 = new Student("67890", "s2", "s2@test", 3.5, 15);
-        Student s3 = new Student("24680", "s3", "s3@test", 4.0, 20);
-
-        // Formula = (GPA/MAX_GPA) * 0.3 + (UNITS/MAX_UNITS) * 0.7
-        assertEquals(0.2716666667, s1.computePriority(), 1E-9);
-        assertEquals(0.3325, s2.computePriority(), 1E-9);
-        assertEquals(0.3933333333, s3.computePriority(), 1E-9);
-
-        // Validate s3 > s2
-        assertTrue(s3.computePriority() > s2.computePriority());
-        // Validate s2 > s1
-        assertTrue(s2.computePriority() > s1.computePriority());
-        // Validate s3 > s1
-        assertTrue(s3.computePriority() > s1.computePriority());
     }
 }

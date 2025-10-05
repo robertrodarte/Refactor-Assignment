@@ -1,8 +1,13 @@
 package com.robertrodarte.pq;
 
+import com.robertrodarte.pq.classes.Student;
+import com.robertrodarte.pq.classes.StudentPriorityQueue;
+import com.robertrodarte.pq.strategies.byGpaAndUnits;
 import org.junit.jupiter.api.Test;
 
+import java.util.Iterator;
 import java.util.List;
+import java.util.NoSuchElementException;
 
 import static org.junit.jupiter.api.Assertions.*;
 
@@ -10,7 +15,7 @@ class StudentQueueTest {
     @Test
     void validateQueueEmpty() {
         // Create new queue
-        StudentPriorityQueue q = new StudentPriorityQueue();
+        StudentPriorityQueue q = new StudentPriorityQueue(new byGpaAndUnits());
 
         // View queue
         System.out.println("[INFO] Validating empty queue...");
@@ -23,7 +28,7 @@ class StudentQueueTest {
     @Test
     void validateAddAndRemove() {
         // Create queue
-        StudentPriorityQueue q = new StudentPriorityQueue();
+        StudentPriorityQueue q = new StudentPriorityQueue(new byGpaAndUnits());
 
         // Create students
         Student s1 = new Student("12345", "s1", "s1@test", 4.0, 20);
@@ -49,7 +54,7 @@ class StudentQueueTest {
         assertEquals(s3, addQueue.get(2));
 
         // Remove highest priority student (s1)
-        q.removeHighest();
+        q.poll();
 
         // Get the queue (Returns an ordered queue)
         System.out.println("[INFO] Validating Remove...");
@@ -67,7 +72,7 @@ class StudentQueueTest {
     @Test
     void validateGetHighestPriority() {
         // Create queue
-        StudentPriorityQueue q = new StudentPriorityQueue();
+        StudentPriorityQueue q = new StudentPriorityQueue(new byGpaAndUnits());
 
         // Create students
         Student s1 = new Student("12345", "s1", "s1@test", 4.0, 20);
@@ -80,6 +85,40 @@ class StudentQueueTest {
         q.add(s3);
 
         // Validate highest is s1
-        assertEquals(s1, q.getTopPriority());
+        assertEquals(s1, q.peek());
+    }
+
+    @Test
+    void validateIterator() {
+        // Create queue
+        StudentPriorityQueue q = new StudentPriorityQueue(new byGpaAndUnits());
+
+        // Create students
+        Student s1 = new Student("12345", "s1", "s1@test", 4.0, 20);
+        Student s2 = new Student("67890", "s2", "s2@test", 3.5, 15);
+        Student s3 = new Student("02468", "s3", "s3@test", 3.0, 10);
+
+        // Add students to queue
+        q.add(s1);
+        q.add(s2);
+        q.add(s3);
+
+        // Test iterator
+        Iterator<Student> iterator = q.iterator();
+        assertTrue(iterator.hasNext());
+        assertEquals(s1, iterator.next());
+        iterator.remove();
+
+        assertTrue(iterator.hasNext());
+        assertEquals(s2, iterator.next());
+        iterator.remove();
+
+        assertTrue(iterator.hasNext());
+        assertEquals(s3, iterator.next());
+        iterator.remove();
+
+        assertFalse(iterator.hasNext());
+        assertThrows(NoSuchElementException.class, () -> iterator.next());
+        assertThrows(IllegalStateException.class, () -> iterator.remove());
     }
 }
